@@ -1,0 +1,643 @@
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redação Nota 1000 - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                },
+                keyframes: {
+                    glow: {
+                        '0%, 100%': { boxShadow: '0 0 10px rgba(139, 92, 246, 0.5)' },
+                        '50%': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.8)' },
+                    },
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0px)' },
+                        '50%': { transform: 'translateY(-10px)' },
+                    },
+                    pulse: {
+                        '0%, 100%': { opacity: '1' },
+                        '50%': { opacity: '0.7' },
+                    },
+                },
+                animation: {
+                    glow: 'glow 2s ease-in-out infinite',
+                    float: 'float 3s ease-in-out infinite',
+                    pulse: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                }
+            },
+        },
+        darkMode: 'class',
+    };
+    </script>
+    <style>
+        :root {
+            --background: hsl(240 10% 4%);
+            --foreground: hsl(0 0% 98%);
+            --card: hsl(260 15% 8%);
+            --card-foreground: hsl(0 0% 98%);
+            --primary: hsl(262 83% 58%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(260 15% 15%);
+            --secondary-foreground: hsl(0 0% 98%);
+            --muted: hsl(260 15% 15%);
+            --muted-foreground: hsl(240 5% 64%);
+            --accent: hsl(262 83% 68%);
+            --accent-foreground: hsl(0 0% 98%);
+            --border: hsl(260 15% 15%);
+            --ring: hsl(262 83% 58%);
+            --radius: 0.5rem;
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, hsl(240 10% 4%) 0%, hsl(260 15% 8%) 50%, hsl(240 10% 4%) 100%);
+            min-height: 100vh;
+            font-family: var(--font-sans);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.3), 0 0 20px rgba(139, 92, 246, 0.2), 0 0 30px rgba(139, 92, 246, 0.1);
+        }
+        
+        .neon-border {
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.1);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(26, 11, 46, 0.3);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.2) 50%, transparent 100%);
+            animation: shimmer 2s linear infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .floating-orb {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background text-foreground overflow-x-hidden">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="floating-orb top-10 left-10" style="animation-delay: 0s;"></div>
+        <div class="floating-orb bottom-20 right-20" style="animation-delay: 2s;"></div>
+        <div class="floating-orb top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2" style="animation-delay: 4s;"></div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="relative z-50 glass-effect border-b border-border">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="text-2xl font-bold text-primary neon-glow">
+                        <i class="fas fa-graduation-cap mr-2"></i>
+                        Redação Nota 1000
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#dashboard" class="flex items-center px-4 py-2 rounded-lg bg-primary/20 text-primary border border-primary/30 neon-glow transition-all duration-300 hover:bg-primary hover:text-primary-foreground">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Dashboard
+                    </a>
+                    <a href="#guia" class="flex items-center px-4 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-300">
+                        <i class="fas fa-book mr-2"></i>
+                        Guia
+                    </a>
+                    <a href="#editor" class="flex items-center px-4 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-300">
+                        <i class="fas fa-edit mr-2"></i>
+                        Editor
+                    </a>
+                    <a href="#pratica" class="flex items-center px-4 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-all duration-300">
+                        <i class="fas fa-dumbbell mr-2"></i>
+                        Prática
+                    </a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-r from-primary to-accent flex items-center justify-center neon-glow">
+                            <i class="fas fa-user text-primary-foreground"></i>
+                        </div>
+                    </div>
+                    <button class="md:hidden text-foreground">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="container mx-auto px-4 py-8 relative z-10">
+        <!-- @COMPONENT: WelcomeHeader -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
+                Bem-vindo, Futuro Nota 1000! 🎯
+            </h1>
+            <p class="text-muted-foreground text-lg">
+                Sua jornada para dominar a redação do ENEM começa aqui
+            </p>
+        </div>
+        <!-- @END_COMPONENT: WelcomeHeader -->
+
+        <!-- Progress Overview -->
+        <!-- @COMPONENT: ProgressOverview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Redações Escritas -->
+            <div class="glass-effect rounded-xl p-6 neon-border hover:neon-glow transition-all duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mr-4">
+                            <i class="fas fa-pen-nib text-primary text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-foreground">Redações Escritas</h3>
+                            <p class="text-muted-foreground text-sm">Este mês</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-primary mb-2" data-bind="user.essaysWritten">12</div>
+                <div class="flex items-center text-sm text-muted-foreground">
+                    <i class="fas fa-arrow-up text-green-400 mr-1"></i>
+                    <span>+3 desde semana passada</span>
+                </div>
+            </div>
+
+            <!-- Média de Pontuação -->
+            <div class="glass-effect rounded-xl p-6 neon-border hover:neon-glow transition-all duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center mr-4">
+                            <i class="fas fa-star text-accent text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-foreground">Média de Pontuação</h3>
+                            <p class="text-muted-foreground text-sm">Simulada</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-accent mb-2" data-bind="user.averageScore">850</div>
+                <div class="w-full bg-secondary rounded-full h-2 mb-2">
+                    <div class="bg-gradient-to-r from-accent to-primary h-2 rounded-full" style="width: 85%"></div>
+                </div>
+                <div class="text-sm text-muted-foreground">Meta: 1000 pontos</div>
+            </div>
+
+            <!-- Streak de Estudos -->
+            <div class="glass-effect rounded-xl p-6 neon-border hover:neon-glow transition-all duration-300">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-lg bg-orange-500/20 flex items-center justify-center mr-4">
+                            <i class="fas fa-fire text-orange-500 text-xl animate-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-foreground">Streak de Estudos</h3>
+                            <p class="text-muted-foreground text-sm">Dias consecutivos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-orange-500 mb-2" data-bind="user.studyStreak">7</div>
+                <div class="flex items-center text-sm text-muted-foreground">
+                    <i class="fas fa-calendar-check text-green-400 mr-1"></i>
+                    <span>Continue assim!</span>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ProgressOverview -->
+
+        <!-- Skills Progress -->
+        <!-- @COMPONENT: SkillsProgress -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="glass-effect rounded-xl p-6 neon-border">
+                <h3 class="text-xl font-semibold mb-6 flex items-center">
+                    <i class="fas fa-chart-bar text-primary mr-3"></i>
+                    Evolução por Competência
+                </h3>
+                
+                <div class="space-y-6">
+                    <!-- @MAP: skills.map(skill => ( -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-foreground">Tese & Argumentação</span>
+                            <span class="text-sm text-muted-foreground">85%</span>
+                        </div>
+                        <div class="w-full bg-secondary rounded-full h-2 relative overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full transition-all duration-1000" style="width: 85%"></div>
+                            <div class="progress-bar absolute inset-0 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-foreground">Coesão & Coerência</span>
+                            <span class="text-sm text-muted-foreground">78%</span>
+                        </div>
+                        <div class="w-full bg-secondary rounded-full h-2 relative overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full transition-all duration-1000" style="width: 78%"></div>
+                            <div class="progress-bar absolute inset-0 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-foreground">Repertório Sociocultural</span>
+                            <span class="text-sm text-muted-foreground">92%</span>
+                        </div>
+                        <div class="w-full bg-secondary rounded-full h-2 relative overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full transition-all duration-1000" style="width: 92%"></div>
+                            <div class="progress-bar absolute inset-0 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium text-foreground">Proposta de Intervenção</span>
+                            <span class="text-sm text-muted-foreground">71%</span>
+                        </div>
+                        <div class="w-full bg-secondary rounded-full h-2 relative overflow-hidden">
+                            <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full transition-all duration-1000" style="width: 71%"></div>
+                            <div class="progress-bar absolute inset-0 rounded-full"></div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+
+            <!-- Gamification Panel -->
+            <div class="glass-effect rounded-xl p-6 neon-border">
+                <h3 class="text-xl font-semibold mb-6 flex items-center">
+                    <i class="fas fa-trophy text-accent mr-3"></i>
+                    Status & Conquistas
+                </h3>
+                
+                <div class="text-center mb-6">
+                    <div class="w-20 h-20 rounded-full bg-gradient-to-r from-primary to-accent mx-auto mb-4 flex items-center justify-center neon-glow animate-pulse">
+                        <i class="fas fa-user-graduate text-2xl text-primary-foreground"></i>
+                    </div>
+                    <h4 class="text-lg font-semibold text-foreground">Argumentador</h4>
+                    <p class="text-muted-foreground text-sm">Nível 3 • 250/500 XP</p>
+                    <div class="w-full bg-secondary rounded-full h-2 mt-2">
+                        <div class="bg-gradient-to-r from-primary to-accent h-2 rounded-full" style="width: 50%"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <!-- @MAP: achievements.map(achievement => ( -->
+                    <div class="text-center p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-all duration-300">
+                        <div class="w-8 h-8 rounded-full bg-primary/20 mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-medal text-primary text-sm"></i>
+                        </div>
+                        <p class="text-xs text-muted-foreground">Primeira Redação</p>
+                    </div>
+                    
+                    <div class="text-center p-3 rounded-lg bg-secondary/50 hover:bg-secondary transition-all duration-300">
+                        <div class="w-8 h-8 rounded-full bg-accent/20 mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-fire text-accent text-sm"></i>
+                        </div>
+                        <p class="text-xs text-muted-foreground">Streak 7 Dias</p>
+                    </div>
+                    
+                    <div class="text-center p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-all duration-300 opacity-50">
+                        <div class="w-8 h-8 rounded-full bg-muted/20 mx-auto mb-2 flex items-center justify-center">
+                            <i class="fas fa-crown text-muted text-sm"></i>
+                        </div>
+                        <p class="text-xs text-muted-foreground">Nota 900+</p>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: SkillsProgress -->
+
+        <!-- Quick Actions -->
+        <!-- @COMPONENT: QuickActions -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <button class="glass-effect rounded-xl p-6 neon-border hover:neon-glow hover:scale-105 transition-all duration-300 text-left group" data-event="click:openEditor">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center mr-4 group-hover:bg-primary/40 transition-all duration-300">
+                        <i class="fas fa-edit text-primary text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-foreground">Nova Redação</h3>
+                        <p class="text-muted-foreground text-sm">Comece a escrever</p>
+                    </div>
+                </div>
+                <div class="text-xs text-muted-foreground">
+                    Modo foco disponível
+                </div>
+            </button>
+
+            <button class="glass-effect rounded-xl p-6 neon-border hover:neon-glow hover:scale-105 transition-all duration-300 text-left group" data-event="click:openPractice">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center mr-4 group-hover:bg-accent/40 transition-all duration-300">
+                        <i class="fas fa-dumbbell text-accent text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-foreground">Microdesafio</h3>
+                        <p class="text-muted-foreground text-sm">10 min práticos</p>
+                    </div>
+                </div>
+                <div class="text-xs text-muted-foreground">
+                    Escreva uma introdução
+                </div>
+            </button>
+
+            <button class="glass-effect rounded-xl p-6 neon-border hover:neon-glow hover:scale-105 transition-all duration-300 text-left group" data-event="click:openGuide">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center mr-4 group-hover:bg-blue-500/40 transition-all duration-300">
+                        <i class="fas fa-book text-blue-500 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-foreground">Guia Completo</h3>
+                        <p class="text-muted-foreground text-sm">Estrutura ENEM</p>
+                    </div>
+                </div>
+                <div class="text-xs text-muted-foreground">
+                    Exemplos nota 1000
+                </div>
+            </button>
+
+            <button class="glass-effect rounded-xl p-6 neon-border hover:neon-glow hover:scale-105 transition-all duration-300 text-left group" data-event="click:openCorrection">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center mr-4 group-hover:bg-green-500/40 transition-all duration-300">
+                        <i class="fas fa-robot text-green-500 text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-foreground">Correção IA</h3>
+                        <p class="text-muted-foreground text-sm">Feedback instantâneo</p>
+                    </div>
+                </div>
+                <div class="text-xs text-muted-foreground">
+                    Nota simulada em tempo real
+                </div>
+            </button>
+        </div>
+        <!-- @END_COMPONENT: QuickActions -->
+
+        <!-- Recent Essays & Topics -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Recent Essays -->
+            <!-- @COMPONENT: RecentEssays -->
+            <div class="glass-effect rounded-xl p-6 neon-border">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold flex items-center">
+                        <i class="fas fa-history text-primary mr-3"></i>
+                        Redações Recentes
+                    </h3>
+                    <button class="text-sm text-primary hover:text-accent transition-colors duration-300">
+                        Ver todas
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- @MAP: recentEssays.map(essay => ( -->
+                    <div class="flex items-start p-4 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-all duration-300 group cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center mr-4 group-hover:bg-primary/40 transition-all duration-300">
+                            <i class="fas fa-file-alt text-primary"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-foreground mb-1">Tecnologia e Educação</h4>
+                            <p class="text-sm text-muted-foreground mb-2">Impactos da digitalização no ensino básico brasileiro</p>
+                            <div class="flex items-center space-x-4 text-xs text-muted-foreground">
+                                <span class="flex items-center">
+                                    <i class="fas fa-star text-accent mr-1"></i>
+                                    875 pontos
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    Há 2 dias
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-2xl text-primary group-hover:text-accent transition-colors duration-300">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start p-4 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-all duration-300 group cursor-pointer">
+                        <div class="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center mr-4 group-hover:bg-accent/40 transition-all duration-300">
+                            <i class="fas fa-file-alt text-accent"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-medium text-foreground mb-1">Sustentabilidade Urbana</h4>
+                            <p class="text-sm text-muted-foreground mb-2">Desafios ambientais nas grandes metrópoles</p>
+                            <div class="flex items-center space-x-4 text-xs text-muted-foreground">
+                                <span class="flex items-center">
+                                    <i class="fas fa-star text-accent mr-1"></i>
+                                    912 pontos
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-clock mr-1"></i>
+                                    Há 5 dias
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-2xl text-accent group-hover:text-primary transition-colors duration-300">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+            <!-- @END_COMPONENT: RecentEssays -->
+
+            <!-- Hot Topics -->
+            <!-- @COMPONENT: HotTopics -->
+            <div class="glass-effect rounded-xl p-6 neon-border">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-xl font-semibold flex items-center">
+                        <i class="fas fa-fire text-orange-500 mr-3 animate-pulse"></i>
+                        Temas em Alta
+                    </h3>
+                    <button class="text-sm text-primary hover:text-accent transition-colors duration-300">
+                        Mais temas
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <!-- @MAP: hotTopics.map(topic => ( -->
+                    <div class="p-4 rounded-lg bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 hover:border-primary/40 transition-all duration-300 group cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <span class="px-2 py-1 rounded-full bg-primary/20 text-primary text-xs font-medium mr-2">
+                                        Tecnologia
+                                    </span>
+                                    <span class="text-xs text-muted-foreground">
+                                        <i class="fas fa-fire text-orange-500 mr-1"></i>
+                                        Trending
+                                    </span>
+                                </div>
+                                <h4 class="font-medium text-foreground mb-1">Inteligência Artificial na Educação</h4>
+                                <p class="text-sm text-muted-foreground">Oportunidades e desafios da IA no ambiente escolar</p>
+                            </div>
+                            <button class="ml-4 w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300">
+                                <i class="fas fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 rounded-lg bg-gradient-to-r from-accent/10 to-primary/10 border border-accent/20 hover:border-accent/40 transition-all duration-300 group cursor-pointer">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <div class="flex items-center mb-2">
+                                    <span class="px-2 py-1 rounded-full bg-accent/20 text-accent text-xs font-medium mr-2">
+                                        Sociedade
+                                    </span>
+                                    <span class="text-xs text-muted-foreground">
+                                        <i class="fas fa-chart-line text-blue-400 mr-1"></i>
+                                        Popular
+                                    </span>
+                                </div>
+                                <h4 class="font-medium text-foreground mb-1">Saúde Mental dos Jovens</h4>
+                                <p class="text-sm text-muted-foreground">Desafios psicológicos na era digital</p>
+                            </div>
+                            <button class="ml-4 w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent hover:bg-accent hover:text-accent-foreground transition-all duration-300">
+                                <i class="fas fa-arrow-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+                
+                <div class="mt-6 p-4 rounded-lg bg-gradient-to-r from-orange-500/10 to-red-500/10 border border-orange-500/20">
+                    <div class="flex items-center">
+                        <div class="w-8 h-8 rounded-full bg-orange-500/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-lightbulb text-orange-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium text-foreground">Dica do Dia</h4>
+                            <p class="text-xs text-muted-foreground">Pratique escrevendo introduções de 5 linhas com tese clara</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: HotTopics -->
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-gradient-to-r from-primary to-accent shadow-lg hover:shadow-xl neon-glow hover:scale-110 transition-all duration-300 flex items-center justify-center text-primary-foreground z-50" data-event="click:quickStart">
+        <i class="fas fa-plus text-xl"></i>
+    </button>
+
+    <!-- Mobile Navigation -->
+    <div class="fixed bottom-0 left-0 right-0 glass-effect border-t border-border md:hidden z-40">
+        <div class="flex items-center justify-around py-2">
+            <button class="flex flex-col items-center py-2 px-3 text-primary">
+                <i class="fas fa-chart-line text-lg mb-1"></i>
+                <span class="text-xs">Dashboard</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 text-muted-foreground">
+                <i class="fas fa-book text-lg mb-1"></i>
+                <span class="text-xs">Guia</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 text-muted-foreground">
+                <i class="fas fa-edit text-lg mb-1"></i>
+                <span class="text-xs">Editor</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 text-muted-foreground">
+                <i class="fas fa-dumbbell text-lg mb-1"></i>
+                <span class="text-xs">Prática</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (() => {
+            // Smooth animations and interactions
+            const cards = document.querySelectorAll('.glass-effect');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Progress bar animations
+            const progressBars = document.querySelectorAll('[style*="width:"]');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+            
+            // Floating action button
+            const fab = document.querySelector('.fixed.bottom-6.right-6');
+            fab?.addEventListener('click', () => {
+                // TODO: Implement quick start functionality
+                console.log('Quick start clicked');
+            });
+        })();
+    </script>
+</body>
+</html>
