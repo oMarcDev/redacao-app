@@ -17,10 +17,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Essays routes
+  // Get or create default user
+  app.get("/api/user", async (req, res) => {
+    try {
+      const user = await storage.getOrCreateDefaultUser();
+      res.json(user);
+    } catch (error) {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  // Essays routes - get essays for default user
   app.get("/api/essays/user/:userId", async (req, res) => {
     try {
-      const essays = await storage.getEssaysByUserId(req.params.userId);
+      let userId = req.params.userId;
+      
+      // If requesting for demo-user, get or create the default user
+      if (userId === "demo-user") {
+        const defaultUser = await storage.getOrCreateDefaultUser();
+        userId = defaultUser.id;
+      }
+      
+      const essays = await storage.getEssaysByUserId(userId);
       res.json(essays);
     } catch (error) {
       res.status(500).json({ message: "Internal server error" });
@@ -29,7 +47,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/essays", async (req, res) => {
     try {
-      const validatedData = insertEssaySchema.parse(req.body);
+      let essayData = req.body;
+      
+      // If creating essay for demo-user, get or create the default user
+      if (essayData.userId === "demo-user") {
+        const defaultUser = await storage.getOrCreateDefaultUser();
+        essayData.userId = defaultUser.id;
+      }
+      
+      const validatedData = insertEssaySchema.parse(essayData);
       const essay = await storage.createEssay(validatedData);
       res.status(201).json(essay);
     } catch (error) {

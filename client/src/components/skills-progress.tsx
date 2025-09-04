@@ -1,4 +1,6 @@
 import { SkillProgress, UserStats } from "@/lib/types";
+import { useQuery } from "@tanstack/react-query";
+import { Achievement, UserAchievement } from "@shared/schema";
 
 interface SkillsProgressProps {
   skills: SkillProgress;
@@ -13,11 +15,33 @@ export default function SkillsProgress({ skills, stats }: SkillsProgressProps) {
     { name: "Proposta de Intervenção", value: skills.intervencao, color: "from-primary to-accent" },
   ];
 
-  const achievements = [
-    { name: "Primeira Redação", icon: "fas fa-medal", unlocked: stats.essaysWritten > 0 },
-    { name: "Streak 7 Dias", icon: "fas fa-fire", unlocked: stats.studyStreak >= 7 },
-    { name: "Nota 900+", icon: "fas fa-crown", unlocked: stats.averageScore >= 900 },
-  ];
+  // Get real achievements data
+  const { data: allAchievements } = useQuery<Achievement[]>({
+    queryKey: ['/api/achievements'],
+  });
+
+  // Calculate real achievement progress based on user stats
+  const achievements = allAchievements?.map(achievement => {
+    let unlocked = false;
+    
+    switch (achievement.category) {
+      case "writing":
+        unlocked = stats.essaysWritten >= achievement.requirement;
+        break;
+      case "streak":
+        unlocked = stats.studyStreak >= achievement.requirement;
+        break;
+      case "score":
+        unlocked = stats.averageScore >= achievement.requirement;
+        break;
+    }
+    
+    return {
+      name: achievement.name,
+      icon: achievement.icon,
+      unlocked,
+    };
+  }) || [];
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8" data-testid="skills-progress">
